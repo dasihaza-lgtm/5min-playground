@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff8ed" />
+  <title>5분 놀이터</title>
+  <style>
+    :root {
+      --ink: #40364b;
+      --muted: #81778a;
+      --cream: #fff8ed;
+      --pink: #ffd9e5;
+      --yellow: #ffe99b;
+      --mint: #d9f3df;
+      --lavender: #e8e0ff;
+      --white: #fffefa;
+      --shadow: 0 14px 35px rgba(85, 62, 99, .09);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background:
+        radial-gradient(circle at 8% 8%, rgba(255, 217, 229, .65), transparent 25rem),
+        radial-gradient(circle at 95% 30%, rgba(217, 243, 223, .75), transparent 24rem),
+        var(--cream);
+    }
+    .page { width: min(1060px, calc(100% - 40px)); margin: 0 auto; padding: 34px 0 56px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 13px; background: var(--yellow); font-size: 21px; transform: rotate(-7deg); }
+    .top-note { color: var(--muted); font-size: 13px; font-weight: 650; }
+    .hero { text-align: center; padding: 76px 0 48px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 99px; background: rgba(255,255,255,.75); color: #8d6d91; font-size: 13px; font-weight: 750; box-shadow: 0 5px 18px rgba(85,62,99,.05); }
+    h1 { margin: 18px 0 12px; font-size: clamp(42px, 8vw, 76px); line-height: 1.05; letter-spacing: -.075em; }
+    h1 span { color: #f18aa9; }
+    .intro { margin: 0 auto; max-width: 490px; color: var(--muted); font-size: clamp(15px, 2.5vw, 18px); line-height: 1.7; word-break: keep-all; }
+    .sparkle { display: inline-block; margin-left: 5px; font-size: .55em; vertical-align: top; transform: rotate(12deg); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 0 0 18px; }
+    .section-head h2 { margin: 0; font-size: 22px; letter-spacing: -.05em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 13px; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .card { position: relative; overflow: hidden; min-height: 280px; padding: 25px; border: 1px solid rgba(255,255,255,.9); border-radius: 25px; box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(85,62,99,.14); }
+    .card.pink { background: linear-gradient(145deg, #ffe8ee, var(--pink)); }
+    .card.mint { background: linear-gradient(145deg, #e9f8e9, var(--mint)); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .tag { padding: 7px 11px; border-radius: 99px; background: rgba(255,255,255,.72); color: #786b82; font-size: 12px; font-weight: 750; }
+    .time { color: #746a7a; font-size: 12px; font-weight: 750; }
+    .art { display: grid; place-items: center; width: 92px; height: 92px; margin: 24px 0 17px; border-radius: 28px; background: rgba(255,255,255,.56); font-size: 51px; transform: rotate(-5deg); }
+    .card h3 { margin: 0 0 8px; font-size: 23px; letter-spacing: -.055em; }
+    .card p { max-width: 330px; margin: 0; color: #756b7d; font-size: 14px; line-height: 1.65; word-break: keep-all; }
+    .go { position: absolute; right: 23px; bottom: 23px; display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 15px; background: var(--white); color: var(--ink); font-size: 20px; text-decoration: none; box-shadow: 0 5px 14px rgba(85,62,99,.08); transition: transform .2s ease; }
+    .go:hover { transform: translateX(3px); }
+    .footer { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 43px; color: #9a8f9f; font-size: 12px; }
+    @media (max-width: 650px) {
+      .page { width: min(100% - 28px, 460px); padding-top: 22px; }
+      .top-note { font-size: 11px; }
+      .hero { padding: 59px 0 36px; }
+      .section-head { align-items: start; flex-direction: column; gap: 5px; }
+      .cards { grid-template-columns: 1fr; gap: 14px; }
+      .card { min-height: 258px; padding: 21px; border-radius: 22px; }
+      .art { width: 78px; height: 78px; margin: 19px 0 14px; font-size: 43px; }
+      .card h3 { font-size: 21px; }
+      .go { right: 19px; bottom: 19px; }
+      .footer { margin-top: 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="brand"><span class="brand-mark">☀️</span> 오늘의 작은 쉼표</div>
+      <div class="top-note">잠깐 쉬어 가도 괜찮아 ✨</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">🧸 짧지만 확실한 즐거움</div>
+      <h1>5분 <span>놀이터</span><span class="sparkle">✦</span></h1>
+      <p class="intro">바쁜 하루 중 잠깐의 여유가 필요할 때,<br />가볍게 들러 놀다 가세요!</p>
+    </section>
+
+    <section aria-labelledby="play-title">
+      <div class="section-head">
+        <h2 id="play-title">오늘은 뭐 하고 놀까? 🎈</h2>
+        <p>마음에 드는 카드 하나를 골라 보세요.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card pink">
+          <div class="card-top">
+            <span class="tag">두뇌 톡톡 🧠</span>
+            <span class="time">⏱ 약 5분</span>
+          </div>
+          <div class="art" aria-hidden="true">🧩</div>
+          <h3>오늘의 미니 퀴즈</h3>
+          <p>잠들어 있던 호기심을 깨워 볼까요? 가벼운 퀴즈 세 문제에 도전해 봐요.</p>
+          <a class="go" href="#" aria-label="오늘의 미니 퀴즈 시작">→</a>
+        </article>
+
+        <article class="card mint">
+          <div class="card-top">
+            <span class="tag">마음 말랑 🌱</span>
+            <span class="time">⏱ 약 5분</span>
+          </div>
+          <div class="art" aria-hidden="true">🌼</div>
+          <h3>기분 좋아지는 낙서</h3>
+          <p>잘 그릴 필요는 없어요. 종이에 오늘의 기분을 동그라미 하나로 표현해 봐요.</p>
+          <a class="go" href="#" aria-label="기분 좋아지는 낙서 시작">→</a>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>🍀</span> 작은 즐거움이 모여 좋은 하루가 돼요.
+    </footer>
+  </main>
+</body>
+</html>
